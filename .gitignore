@@ -2,13 +2,13 @@
 /*
 !/.gitignore
 !/index.html
-!/room.js
-!/stations.js
+!/room.min.js
 !/broadsheet.html
-!/lib/
 !/models/
 !/img/
 !/recruiter/
 /models/pack.py
 .DS_Store
 !/.nojekyll
+!/favicon.svg
+!/apple-touch-icon.png

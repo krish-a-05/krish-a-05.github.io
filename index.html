@@ -2,8 +2,10 @@
 <html lang="en" data-theme="">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Krish Acharjee, the office</title>
+<title>Krish Acharjee's Office</title>
 <meta name="description" content="Public health analyst, healthcare finance and operations. An office you can walk around, with a written version alongside it.">
 <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)">
@@ -128,7 +130,6 @@ img.ph{object-fit:cover;background:var(--panel-2)}
   .rail ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));column-gap:12px}
 }
 </style>
-<script type="importmap">{"imports":{"three":"./lib/three/three.module.js"}}</script>
 </head>
 <body>
 <a class="skip" href="broadsheet.html">Skip the 3D scene, read the written version</a>
@@ -178,6 +179,6 @@ img.ph{object-fit:cover;background:var(--panel-2)}
 <script>
 function roomFailed(){document.getElementById('status').textContent='The 3D room could not load. Open it through the local server, or read it as text.';}
 </script>
-<script type="module" src="room.js" onerror="roomFailed()"></script>
+<script type="module" src="room.min.js" onerror="roomFailed()"></script>
 </body>
 </html>
