@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krish Acharjee, Public health analyst</title>
+<meta name="description" content="Public health analyst working in healthcare finance and operations. Projects in R, Python and SPSS, and a skills ledger that marks what is not yet held.">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#f7f5f0; --paper-2:#efece4; --ink:#191714; --ink-2:#5a554d; --ink-3:#8e887d;
+  --mark:#6b4f3a; --rule:#191714; --hair:rgba(25,23,20,.08);
+  --t1:40px; --t2:23px; --t3:17px; --t4:15px; --t5:13px; --t6:11px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15140f; --paper-2:#1d1b16; --ink:#ece8de; --ink-2:#a09a8e; --ink-3:#6f6a60;
+  --mark:#c3a083; --rule:#ece8de; --hair:rgba(236,232,222,.1);}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#15140f; --paper-2:#1d1b16; --ink:#ece8de; --ink-2:#a09a8e; --ink-3:#6f6a60;
+  --mark:#c3a083; --rule:#ece8de; --hair:rgba(236,232,222,.1);}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--t4)/1.6 var(--serif);
+  -webkit-font-smoothing:antialiased}
+.sheet{max-width:1120px;margin:0 auto;
+  padding:calc(32px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+a{color:inherit}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:var(--paper-2);padding:8px 12px;z-index:5}
+
+/* masthead */
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;
+  padding-bottom:8px;border-bottom:2px solid var(--rule)}
+.mast .name{margin:0;font:var(--t5)/1 var(--mono);letter-spacing:.42em;text-transform:uppercase}
+.mast .role{font-size:var(--t5);color:var(--ink-2)}
+.mast .where{margin-left:auto;font:var(--t6)/1 var(--mono);color:var(--ink-3);letter-spacing:.14em;text-transform:uppercase}
+.strap{display:flex;flex-wrap:wrap;gap:8px 24px;padding:8px 0;
+  border-bottom:1px solid var(--rule);font:var(--t6)/1.4 var(--mono);color:var(--ink-2);letter-spacing:.06em}
+.strap a{text-decoration:none;border-bottom:1px solid var(--hair)}
+.strap a:hover{border-bottom-color:var(--mark)}
+.btn{appearance:none;background:none;border:0;color:var(--ink-2);cursor:pointer;
+  font:var(--t6)/1.4 var(--mono);letter-spacing:.06em;padding:0;margin-left:auto}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+
+h2{margin:0;scroll-margin-top:24px;text-wrap:balance;font:var(--t6)/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ink-3);padding:24px 0 8px;border-bottom:1px solid var(--rule)}
+.when{font-variant-numeric:tabular-nums}
+.note{font:14px/1.5 var(--ui);color:var(--ink-2);margin:12px 0 0;max-width:62ch;text-wrap:balance}
+
+/* running copy in columns */
+.copy{columns:2;column-gap:40px;column-rule:1px solid var(--hair);margin-top:16px}
+.dispatch{break-inside:avoid;padding:0 0 20px 40px;position:relative;margin-bottom:4px}
+.dispatch .n{position:absolute;left:0;top:2px;font:var(--t5)/1.4 var(--mono);color:var(--mark)}
+.dispatch h3{margin:0;font-size:var(--t3);font-weight:600;line-height:1.3;text-wrap:balance;overflow-wrap:break-word}
+.dispatch .by{display:block;margin:2px 0 6px;font:var(--t6)/1.4 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.dispatch p{margin:0;font-size:var(--t5);color:var(--ink-2);line-height:1.6}
+
+/* the one dominant figure */
+.figure{break-inside:avoid;margin:0 0 20px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.figure b{display:block;font:400 var(--t1)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.figure span{display:block;margin-top:4px;font:var(--t6)/1.4 var(--mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3)}
+
+/* ledger */
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:var(--t5)}
+caption{text-align:left;font-size:var(--t5);color:var(--ink-2);padding:8px 0 12px}
+th,td{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+thead th{font:var(--t6)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);padding-bottom:8px}
+tbody th{font-weight:600;font-size:var(--t4)}
+td.state{font:var(--t6)/1.4 var(--mono);letter-spacing:.06em;white-space:nowrap}
+tr[data-state="in progress"] th,tr[data-state="in progress"] td{color:var(--ink-3)}
+tr[data-state="in progress"] td.state{color:var(--mark)}
+.ledger-wrap{overflow-x:auto}
+
+
+/* method, set as a numbered run across the measure */
+.method{columns:3;column-gap:40px;column-rule:1px solid var(--hair);margin-top:16px}
+.step{break-inside:avoid;padding:0 0 16px 32px;position:relative}
+.step .n{position:absolute;left:0;top:1px;font:var(--t5)/1.5 var(--mono);color:var(--mark)}
+.step b{display:block;font-size:var(--t4);font-weight:600;line-height:1.35}
+.step p{margin:4px 0 0;font-size:var(--t5);color:var(--ink-2);line-height:1.55}
+.memb{margin:12px 0 0;font-size:var(--t5);color:var(--ink-2)}
+
+/* datelines */
+.dates{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.dates dl{margin:0;break-inside:avoid}
+.dates dt{display:flex;gap:16px;align-items:baseline;padding-top:12px;font-weight:600;font-size:var(--t4)}
+.dates dt .when{margin-left:auto;font:var(--t6)/1.4 var(--mono);color:var(--ink-3);white-space:nowrap}
+.dates dt .logo{align-self:center;flex:none;width:auto;height:18px;padding:3px 5px;background:#fff;border-radius:3px;margin-right:-6px}
+.dates dd{margin:2px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--hair);
+  font-size:var(--t5);color:var(--ink-2)}
+
+footer{margin-top:32px;padding-top:16px;border-top:2px solid var(--rule);
+  font:var(--t6)/1.6 var(--mono);color:var(--ink-3);letter-spacing:.06em}
+
+
+/* a broadsheet should print like one */
+@media print{
+  .logo{display:none}
+  :root{--paper:#fff;--paper-2:#fff;--ink:#000;--ink-2:#333;--ink-3:#555;
+        --mark:#000;--rule:#000;--hair:rgba(0,0,0,.25)}
+  body{background:#fff;color:#000;font-size:9.5pt;line-height:1.4}
+  .sheet{max-width:none;padding:0}
+  .btn{display:none}
+  .copy{columns:2;column-gap:24pt}
+  .method{columns:2;column-gap:24pt}
+  h2{padding:14pt 0 5pt;font-size:7pt;letter-spacing:.2em}
+  .figure b{font-size:26pt}
+  .dispatch,.step,.dates dl,tr,.figure{break-inside:avoid}
+  .strap a::after{content:" (" attr(href) ")";font-size:7pt;color:#444;word-break:break-all}
+  .strap a[href^="mailto"]::after{content:""}
+  .ledger-wrap{overflow:visible}
+  table{min-width:0}
+  footer{margin-top:16pt;padding-top:8pt;font-size:7pt}
+  /* The record sections are the bulk of the page. Three columns and tighter
+     leading keep the printed version short without shrinking the body text. */
+  .dates{grid-template-columns:repeat(3,1fr);gap:0 16pt}
+  .dates dt{margin-top:5pt}
+  .dates dd{margin:0 0 2pt}
+  .note{margin:4pt 0 0;font-size:8.5pt}
+  /* One printed page. The screen keeps everything; paper keeps what a recruiter reads
+     first. The record moves to the top, then projects; method, coursework, the big
+     figure, notes and the footer stay on screen only. */
+  body{font-size:9.5pt;line-height:1.34}
+  main{display:flex;flex-direction:column}
+  #record,#record+.dates{order:-2}
+  #projects,#projects+.copy{order:-1}
+  #method,#method+.method,#coursework,#coursework+.note+.dates,.note,.figure,footer,
+  .strap a[href="index.html"],.dispatch .n,caption{display:none}
+  #certifications+.note+.dates dd{display:none}
+  h2{padding:9pt 0 3pt}
+  main .copy{columns:3;column-gap:14pt}   /* beats the 760px screen rule, which matches at print width */
+  .dispatch{margin:0 0 5pt;padding:0}
+  .dispatch h3{font-size:10.5pt;margin:0}
+  .dispatch p{margin:1pt 0 0;font-size:9pt;line-height:1.35}
+  .dispatch .by{font-size:7pt}
+  .copy{margin-top:4pt}
+  .dispatch .by{margin:0}
+  .dates dt .when{font-size:7pt}
+  .dates{margin-top:3pt;gap:0 14pt}
+  .dates dt{margin:0;padding-top:4pt;font-size:10.5pt}
+  .dates dd{margin:0;padding-bottom:4pt;font-size:9pt}
+  /* the record and certifications flow through all three columns instead of leaving
+     one empty; a heading never prints apart from its description */
+  #record+.dates,#certifications+.note+.dates{display:block;columns:3;column-gap:14pt}
+  #record+.dates dl,#certifications+.note+.dates dl{display:contents}
+  .dates dt{break-after:avoid;break-inside:avoid}
+  #certifications+.note+.dates dt{break-after:auto}
+  .strap a::after{content:none}
+  .dates dd{break-before:avoid;break-inside:avoid}
+  /* skills print as three columns of skill and state; the evidence column is screen only */
+  .ledger-wrap table,.ledger-wrap tbody{display:block;margin:0}
+  .ledger-wrap thead,.ledger-wrap td:nth-child(3){display:none}
+  .ledger-wrap tbody{columns:3;column-gap:14pt;margin-top:3pt}
+  .ledger-wrap tr{display:flex;gap:6pt;break-inside:avoid;border-bottom:1px solid var(--hair)}
+  .ledger-wrap th,.ledger-wrap td{border:0;padding:2pt 0;font-size:9pt}
+  .ledger-wrap td.state{margin-left:auto}
+  @page{margin:9mm}
+}
+
+@media (max-width:1000px){
+  .method{columns:2}
+}
+@media (max-width:760px){
+  :root{--t1:34px}
+  .copy,.method{columns:1;column-rule:0}
+  .dates{grid-template-columns:1fr}
+  .mast .where{margin-left:0;width:100%}
+  table{min-width:460px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to the projects</a>
+<div class="sheet">
+
+<header class="mast">
+  <h1 class="name">Krish Acharjee</h1>
+  <span class="role">Public health analyst, healthcare finance and operations</span>
+  <span class="where">Irvine, CA</span>
+</header>
+<div class="strap">
+  <a href="mailto:kacharjee@ucsd.edu">kacharjee@ucsd.edu</a>
+  <a href="https://github.com/krish-a-05">github.com/krish-a-05</a>
+  <a href="https://linkedin.com/in/krishach">linkedin.com/in/krishach</a>
+  <a href="index.html">Walk the office</a>
+  <a href="recruiter/">Resume and transcript</a>
+  <button class="btn" id="theme">Invert</button>
+</div>
+
+<main>
+<h2 id="projects">Projects</h2>
+<div class="copy">
+  <div class="figure">
+    <b>87,500</b>
+    <span>individuals, NHIS coverage study</span>
+  </div>
+
+  <article class="dispatch"><span class="n">01</span>
+    <h3>NHIS health insurance coverage study</h3>
+    <span class="by">R</span>
+    <p>Coverage analysis across 87,500 individuals. I led the group.</p>
+  </article>
+
+  <article class="dispatch"><span class="n">02</span>
+    <h3>Rolodesk</h3>
+    <span class="by">Next.js, TypeScript</span>
+    <p>A local-first job application engine. It builds a tailored resume per posting and keeps the application log on disk.</p>
+  </article>
+
+  <article class="dispatch"><span class="n">03</span>
+    <h3>Automated Finance Terminal</h3>
+    <span class="by">Python, Plotly Dash</span>
+    <p>The live brokerage bridge is refused on every write path. A test fails if the guard marker is renamed, because an earlier wrong marker had quietly made the guard dead code.</p>
+  </article>
+
+  <article class="dispatch"><span class="n">04</span>
+    <h3>DEXA bone density analysis</h3>
+    <span class="by">IBM SPSS, R</span>
+    <p>Statistical analysis of bone density scan data.</p>
+  </article>
+
+  <article class="dispatch"><span class="n">05</span>
+    <h3>agentic-os</h3>
+    <span class="by">Python, local agents</span>
+    <p>A local-first agent operating layer. Nothing it does leaves the machine.</p>
+  </article>
+
+  <article class="dispatch"><span class="n">06</span>
+    <h3>Personal Dashboard</h3>
+    <span class="by">Python, Google Drive sync</span>
+    <p>Inventory, calendar, tasks, workouts and skill tracking in one local app.</p>
+  </article>
+</div>
+
+<h2 id="method">Method</h2>
+<div class="method">
+  <div class="step"><span class="n">01</span><b>Write the rules first</b>
+    <p>Every project carries a rules file. What may be claimed, what is banned, what done means.</p></div>
+  <div class="step"><span class="n">02</span><b>Plan in phases</b>
+    <p>Planned work lives in dated plan files. Built and verified work graduates into the project docs.</p></div>
+  <div class="step"><span class="n">03</span><b>Fan out on one spec</b>
+    <p>Several agents read one plan document instead of being briefed separately.</p></div>
+  <div class="step"><span class="n">04</span><b>Review the dangerous diffs by hand</b>
+    <p>Anything touching money, credentials or irreversible actions is read line by line. An agent reporting done is not evidence.</p></div>
+  <div class="step"><span class="n">05</span><b>Verify, then write it down</b>
+    <p>Each behaviour is exercised once, cheaply. Docs never claim unshipped code.</p></div>
+</div>
+
+<h2 id="skills">Skills ledger</h2>
+<div class="ledger-wrap">
+<table>
+  <caption>Three states, kept honest. In progress means not yet held.</caption>
+  <thead><tr><th scope="col">Skill</th><th scope="col">State</th><th scope="col">Evidence</th></tr></thead>
+  <tbody>
+    <tr data-state="held"><th scope="row">R</th><td class="state">Held</td><td>NHIS coverage study, DEXA analysis</td></tr>
+    <tr data-state="held"><th scope="row">Python</th><td class="state">Held</td><td>agentic-os, Automated Finance Terminal, Personal Dashboard</td></tr>
+    <tr data-state="held"><th scope="row">IBM SPSS</th><td class="state">Held</td><td>DEXA bone density analysis</td></tr>
+    <tr data-state="course proven"><th scope="row">Next.js and TypeScript</th><td class="state">Course proven</td><td>Rolodesk</td></tr>
+    <tr data-state="in progress"><th scope="row">SQL</th><td class="state">Learning, Oct 2026</td><td>Not yet claimed</td></tr>
+    <tr data-state="in progress"><th scope="row">Tableau and Power BI</th><td class="state">Learning, Oct 2026</td><td>Not yet claimed</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="certifications">Certifications</h2>
+<p class="note">Six completed. Eight more are scheduled across the next three quarters and
+  none of those are done yet.</p>
+<div class="dates">
+  <dl>
+    <dt>AI Fluency: Framework and Foundations <span class="when">Jun 2026</span></dt>
+    <dd>Anthropic. Scored 10/10.</dd>
+    <dt>Claude Code in Action <span class="when">Aug 2026</span></dt>
+    <dd>Anthropic.</dd>
+    <dt>Claude Platform 101 <span class="when">Jun 2026</span></dt>
+    <dd>Anthropic.</dd>
+  </dl>
+  <dl>
+    <dt>Claude Code 101 <span class="when">Jun 2026</span></dt>
+    <dd>Anthropic.</dd>
+    <dt>Introduction to Claude Cowork <span class="when">Jul 2026</span></dt>
+    <dd>Anthropic.</dd>
+    <dt>Claude 101 <span class="when">May 2026</span></dt>
+    <dd>Anthropic.</dd>
+  </dl>
+</div>
+
+<h2 id="coursework">Graded coursework</h2>
+<p class="note">UC San Diego. Grades shown where the course is finished.</p>
+<div class="dates">
+  <dl>
+    <dt>PH 101 Epidemiology</dt>
+    <dd>Final grade A.</dd>
+    <dt>PH 102 Biostatistics</dt>
+    <dd>Final grade A.</dd>
+    <dt>PH 45 Health Research Methods</dt>
+    <dd>Final grade A.</dd>
+    <dt>ECON 138 Economics of Discrimination</dt>
+    <dd>Final grade A.</dd>
+  </dl>
+  <dl>
+    <dt>PH 120 Health Policies for Healthy Lifestyles</dt>
+    <dd>Completed.</dd>
+    <dt>PH 110 Health Behavior and Chronic Disease</dt>
+    <dd>Completed.</dd>
+    <dt>MGT 173 Project Management in Health Services</dt>
+    <dd>In progress, Fall 2026.</dd>
+    <dt>PH 193 Public Health Capstone I</dt>
+    <dd>In progress, Fall 2026.</dd>
+  </dl>
+</div>
+
+<h2 id="record">Record</h2>
+<div class="dates">
+  <dl>
+    <dt>Handshake <span class="when">Jul 2026 to present</span></dt>
+    <dd>AI Analyst and Trainer, contractor. Evaluates language and multi vector models across four projects, about 75 evaluation tasks.</dd>
+    <dt>Elpis Labs x Alma Serum <span class="when">Sep 2026 to Nov 2026</span></dt>
+    <dd>Associate, Italian Trade Agency Life Sciences Accelerator. Built and launched Alma Serum's website, tested their AI infrastructure, and worked with the CEO on US market entry.</dd>
+    <dt>Public Health Brigades, UCSD chapter <span class="when">Sep 2026 to present</span></dt>
+    <dd>Finance Officer.</dd>
+  </dl>
+  <dl>
+    <dt><img class="logo" src="img/logos/ucsd.svg" width="116" height="22" alt="UC San Diego logo">UC San Diego <span class="when">Expected Jun 2027</span></dt>
+    <dd>B.S. Public Health, Health Policy and Management, minor in Business Economics. GPA 3.8, Provost Honors.</dd>
+    <dt><img class="logo" src="img/logos/ivc.svg" width="106" height="28" alt="Irvine Valley College logo">Irvine Valley College <span class="when">A.A.</span></dt>
+    <dd>Liberal Studies, Honors Program. GPA 3.7.</dd>
+    <dt>Irvine Repair Consortium <span class="when">Sep 2019 to Jun 2023</span></dt>
+    <dd>Technical Staff. Diagnosed, repaired and refurbished over 70 surplus IUSD laptops for redistribution to students.</dd>
+    <dt>Engineering design projects <span class="when">2021 to 2023</span></dt>
+    <dd>Led a team of three to five through two design-and-build projects. Built two working
+      machines in AutoCAD with 3D printed parts and presented each one.</dd>
+    <dt>Memberships <span class="when">UC San Diego</span></dt>
+    <dd>HMP3, Public Health Undergraduate Organization, Bioinformatics Club.</dd>
+  </dl>
+</div>
+</main>
+
+<footer>Built as a single file. No framework, no web fonts, no network request after this page loads.</footer>
+</div>
+
+<script>
+document.getElementById('theme').addEventListener('click',function(){
+  var r=document.documentElement,c=r.getAttribute('data-theme');
+  if(!c)c=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  r.setAttribute('data-theme',c==='dark'?'light':'dark');
+});
+</script>
+</body>
+</html>

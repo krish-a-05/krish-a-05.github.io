@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krish Acharjee, the office</title>
+<meta name="description" content="Public health analyst, healthcare finance and operations. An office you can walk around, with a written version alongside it.">
+<meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#f4f2ed; --panel:#e9e6df; --panel-2:#dedbd2;
+  --ink:#16191c; --ink-2:#575d64; --ink-3:#878d94;
+  --accent:#3f5755;
+  --divider:rgba(0,0,0,.06);
+  --t1:30px; --t2:21px; --t3:17px; --t4:15px; --t5:13px; --t6:11px;
+  --ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e1114; --panel:#171b1f; --panel-2:#1e2328;
+  --ink:#e6e9ec; --ink-2:#99a1a9; --ink-3:#6c747c;
+  --accent:#a7c2be;
+  --divider:rgba(255,255,255,.07);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0e1114; --panel:#171b1f; --panel-2:#1e2328;
+  --ink:#e6e9ec; --ink-2:#99a1a9; --ink-3:#6c747c;
+  --accent:#a7c2be;
+  --divider:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+html{-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font:var(--t4)/1.55 var(--ui);overflow:hidden}
+.skip{position:absolute;left:-9999px;z-index:90}
+.skip:focus{left:8px;top:8px;background:var(--panel);padding:8px 12px}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ============ chrome ============ */
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;gap:8px 20px;align-items:baseline;
+  padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 10px calc(16px + env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--divider)}
+.bar h1{margin:0;font-size:var(--t3);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.bar .role{font-size:var(--t6);color:var(--ink-2);font-family:var(--mono);letter-spacing:.04em}
+.bar .crumb{margin-left:auto;font:var(--t6)/1 var(--mono);color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
+.tools{display:flex;gap:4px;margin-left:12px}
+.btn{appearance:none;background:var(--panel);color:var(--ink);border:0;border-radius:2px;
+  font:var(--t6)/1 var(--mono);padding:8px 10px;cursor:pointer;letter-spacing:.04em;white-space:nowrap}
+.btn:hover{background:var(--panel-2)}
+.btn[hidden]{display:none}
+
+/* station index rail */
+.rail{position:fixed;left:16px;top:84px;z-index:28;width:190px;background:var(--paper)}
+.rail h2{margin:0 0 8px;font:var(--t6)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{border-top:1px solid var(--divider)}
+.rail button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:9px 4px;color:var(--ink-2);font-size:var(--t5)}
+.rail button:hover{color:var(--ink)}
+.rail button[aria-current="true"]{color:var(--ink);font-weight:600}
+.rail button[aria-current="true"] .k{color:var(--accent)}
+.rail .k{font:var(--t6)/1.5 var(--mono);color:var(--ink-3);min-width:14px}
+.hint{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:calc(16px + env(safe-area-inset-left));z-index:28;font:var(--t6)/1.5 var(--mono);color:var(--ink-3);max-width:200px;background:var(--paper)}
+.hint kbd{font:inherit;background:var(--panel);padding:1px 5px;border-radius:2px}
+
+/* ============ reading panel ============ */
+.panel{position:fixed;z-index:34;right:0;top:0;bottom:0;width:min(430px,100%);
+  background:var(--panel);overflow-y:auto;overscroll-behavior:contain;
+  padding:56px calc(24px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) 24px;
+  transform:translateX(100%);transition:transform .45s var(--ease);visibility:hidden}
+.panel[data-open]{transform:none;visibility:visible}
+:root[data-motion="still"] .panel{transition:none}
+.panel .close{position:absolute;top:12px;right:16px}
+.panel .kind{font:var(--t6)/1 var(--mono);color:var(--ink-3);letter-spacing:.14em;text-transform:uppercase}
+.panel h2{margin:6px 0 2px;font-size:var(--t2);letter-spacing:-.01em;text-wrap:balance}
+.panel .lede{margin:0;color:var(--ink-2);font-size:var(--t5)}
+.entry{padding:16px 0;border-top:1px solid var(--divider)}
+.logo{display:block;width:auto;margin:0 0 8px;padding:4px 6px;background:#fff;border-radius:3px;box-sizing:content-box}
+.entry:first-of-type{margin-top:18px}
+.entry h3{margin:0 0 3px;font-size:var(--t3);font-weight:600;text-wrap:balance;overflow-wrap:break-word}
+.entry .stack{font:var(--t6)/1.4 var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.entry p{margin:8px 0 0;color:var(--ink-2);font-size:var(--t5)}
+.entry .num{font-family:var(--mono);color:var(--ink)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pics .ph:only-child{grid-column:1/-1}
+.ph{display:block;width:100%;height:auto;border-radius:4px}
+img.ph{object-fit:cover;background:var(--panel-2)}
+.ph-empty{display:grid;place-items:center;padding:8px;border:1px dashed var(--ink-3);background:var(--panel-2)}
+.ph-empty span{font:var(--t6)/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:center;text-wrap:balance}
+
+/* ============ intro card ============ */
+.intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--paper);padding:24px}
+.intro[hidden]{display:none}
+.intro .card{max-width:470px}
+.intro .eyebrow{font:var(--t6)/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
+.intro h2{margin:12px 0 4px;font-size:var(--t1);letter-spacing:-.02em;text-wrap:balance}
+.intro .role{margin:0;color:var(--ink-2);font-size:var(--t3)}
+.intro p{margin:16px 0 0;color:var(--ink-2);font-size:var(--t5);max-width:44ch}
+.intro .go{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.intro .go .btn{padding:11px 16px;font-size:var(--t5)}
+.intro .go .btn.key{background:var(--accent);color:var(--paper)}
+.intro .links{margin-top:24px;padding-top:16px;border-top:1px solid var(--divider);
+  display:flex;flex-wrap:wrap;gap:8px 18px;font:var(--t6)/1.6 var(--mono);letter-spacing:.04em}
+.intro .links a{color:var(--ink-2)}
+
+@media (max-width:760px){
+  .hint{display:none}
+  .panel{width:100%;padding:56px 16px 24px}
+  .bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .bar h1{font-size:var(--t4)}
+  .bar .role{flex-basis:100%;order:4}
+  .bar .crumb{display:none}
+  .tools{margin-left:auto}
+  .btn{padding:7px 8px}
+}
+#room{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+:root[data-flat] #room{display:none}
+.status{margin:16px 0 0;min-height:1.5em;font:var(--t6)/1.5 var(--mono);color:var(--ink-3)}
+/* the station list is the keyboard route into the room, so it never hides */
+@media (max-width:1180px){
+  .hint{display:none}
+  .rail{top:auto;bottom:0;left:0;right:0;width:auto;max-height:40vh;overflow-y:auto;
+    padding:10px calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+  .rail ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));column-gap:12px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js"}}</script>
+</head>
+<body>
+<a class="skip" href="broadsheet.html">Skip the 3D scene, read the written version</a>
+<header class="bar">
+  <h1>Krish Acharjee</h1>
+  <span class="role">Public health analyst, healthcare finance and operations</span>
+  <span class="crumb" id="crumb" aria-live="polite">Room view</span>
+  <span class="tools">
+    <button class="btn" id="back" hidden>Back to room</button>
+    <a class="btn" href="broadsheet.html">Read as text</a>
+    <button class="btn" id="theme" aria-label="Switch light and dark">Theme</button>
+  </span>
+</header>
+<nav class="rail" aria-label="Stations"><h2>Stations</h2><ol id="railList"></ol></nav>
+<main>
+  <canvas id="room" role="img" aria-label="A 3D office: a desk with a monitor, laptop and binder under a window, a chair, a credenza, a filing cabinet, and boards and frames on two walls. The station list opens the same files."></canvas>
+</main>
+<p class="hint">Drag to look around. Scroll to zoom. <kbd>1</kbd> to <kbd>9</kbd> jump to a station, the list has all twelve. <kbd>Esc</kbd> comes back.</p>
+<aside class="panel" id="panel" aria-live="polite">
+  <button class="btn close" id="closePanel">Close</button>
+  <span class="kind" id="pKind"></span>
+  <h2 id="pTitle"></h2>
+  <p class="lede" id="pLede"></p>
+  <div id="pBody"></div>
+</aside>
+<div class="intro" id="intro">
+  <div class="card">
+    <span class="eyebrow">Portfolio, 2026</span>
+    <h2>Krish Acharjee</h2>
+    <p class="role">Public health analyst, healthcare finance and operations.</p>
+    <p>This is my office. Every title in the room is a file: click one to open it and read
+      the work behind it. Drag to look around. It all reads as plain text too.</p>
+    <div class="go">
+      <button class="btn key" id="enter">Step into the office</button>
+      <a class="btn" href="broadsheet.html">Read as text</a>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <div class="links">
+      <a href="mailto:kacharjee@ucsd.edu">kacharjee@ucsd.edu</a>
+      <a href="https://github.com/krish-a-05">github.com/krish-a-05</a>
+      <a href="https://linkedin.com/in/krishach">linkedin.com/in/krishach</a>
+      <a href="recruiter/">For recruiters: resume and transcript</a>
+      <span>Irvine, CA</span>
+    </div>
+  </div>
+</div>
+<script>
+function roomFailed(){document.getElementById('status').textContent='The 3D room could not load. Open it through the local server, or read it as text.';}
+</script>
+<script type="module" src="room.js" onerror="roomFailed()"></script>
+</body>
+</html>
